@@ -96,11 +96,11 @@ export function mountCodeBg(canvas: HTMLCanvasElement, opts: { density?: number;
       ctx!.font = `${l.size}px "JetBrains Mono", ui-monospace, monospace`;
       const shown = l.text.slice(0, Math.floor(l.shown));
       const isComment = l.text.startsWith('//');
-      ctx!.fillStyle = isComment ? `rgba(135,152,181,${a})` : `rgba(34,211,238,${a})`;
+      ctx!.fillStyle = isComment ? `rgba(166,174,192,${a})` : `rgba(255,184,77,${a})`;
       ctx!.fillText(shown, l.x, l.y);
       if (l.shown < l.text.length && Math.floor(t / 400) % 2 === 0) {
         const cw = ctx!.measureText(shown).width;
-        ctx!.fillStyle = `rgba(59,167,255,${a})`;
+        ctx!.fillStyle = `rgba(255,122,147,${a})`;
         ctx!.fillRect(l.x + cw + 1, l.y, 6, l.size);
       }
       if (l.y < -30) lines[i] = spawn();

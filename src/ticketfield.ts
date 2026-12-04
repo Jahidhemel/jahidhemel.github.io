@@ -63,9 +63,9 @@ void main() {
   if (d > 0.25) discard;
   float soft = smoothstep(0.25, 0.0, d);
 
-  vec3 open  = vec3(0.961, 0.702, 0.259);  // amber, waiting
-  vec3 doing = vec3(0.133, 0.827, 0.933);  // cyan, in hand
-  vec3 done  = vec3(0.216, 0.788, 0.541);  // green, resolved
+  vec3 open  = vec3(1.0, 0.722, 0.302);  // amber, waiting
+  vec3 doing = vec3(1.0, 0.478, 0.576);  // pink, in hand
+  vec3 done  = vec3(0.271, 0.878, 0.627);  // green, resolved
 
   vec3 col = vT < 0.42
     ? mix(open, open, vT)                       // holds amber while queued

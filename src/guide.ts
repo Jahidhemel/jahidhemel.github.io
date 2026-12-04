@@ -55,35 +55,35 @@ const GIVE_UP = 'Fine, you win. I will just float here.';
 const SVG = `
 <svg class="guide__svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2946"/><stop offset="1" stop-color="#121a2e"/></linearGradient>
-    <linearGradient id="gAcc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3BA7FF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
-    <radialGradient id="gGlow"><stop offset="0" stop-color="#22D3EE" stop-opacity=".85"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B1F2A"/><stop offset="1" stop-color="#0F121B"/></linearGradient>
+    <linearGradient id="gAcc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF7A93"/><stop offset="1" stop-color="#FFB84D"/></linearGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#FFB84D" stop-opacity=".85"/><stop offset="1" stop-color="#FFB84D" stop-opacity="0"/></radialGradient>
   </defs>
   <g class="g-all">
     <ellipse class="g-thrust" cx="60" cy="110" rx="16" ry="6" fill="url(#gGlow)"/>
-    <g class="g-ant"><line x1="60" y1="24" x2="60" y2="11" stroke="url(#gAcc)" stroke-width="3" stroke-linecap="round"/><circle class="g-antdot" cx="60" cy="8" r="4" fill="#22D3EE"/></g>
-    <g class="g-armL"><rect x="21" y="62" width="14" height="30" rx="7" fill="url(#gBody)" stroke="#2b3a5c" stroke-width="1.5"/></g>
-    <g class="g-armR"><rect x="85" y="62" width="14" height="30" rx="7" fill="url(#gBody)" stroke="#2b3a5c" stroke-width="1.5"/><circle cx="92" cy="92" r="6" fill="#22D3EE" opacity=".9"/></g>
+    <g class="g-ant"><line x1="60" y1="24" x2="60" y2="11" stroke="url(#gAcc)" stroke-width="3" stroke-linecap="round"/><circle class="g-antdot" cx="60" cy="8" r="4" fill="#FFB84D"/></g>
+    <g class="g-armL"><rect x="21" y="62" width="14" height="30" rx="7" fill="url(#gBody)" stroke="#2A2E37" stroke-width="1.5"/></g>
+    <g class="g-armR"><rect x="85" y="62" width="14" height="30" rx="7" fill="url(#gBody)" stroke="#2A2E37" stroke-width="1.5"/><circle cx="92" cy="92" r="6" fill="#FFB84D" opacity=".9"/></g>
     <g class="g-body">
-      <rect x="30" y="22" width="60" height="74" rx="26" fill="url(#gBody)" stroke="#2b3a5c" stroke-width="1.5"/>
+      <rect x="30" y="22" width="60" height="74" rx="26" fill="url(#gBody)" stroke="#2A2E37" stroke-width="1.5"/>
       <path d="M36 46 C36 28, 84 28, 84 46" fill="none" stroke="url(#gAcc)" stroke-width="3.5" stroke-linecap="round"/>
-      <rect x="30" y="43" width="7" height="15" rx="3.5" fill="#22D3EE"/>
-      <rect x="83" y="43" width="7" height="15" rx="3.5" fill="#22D3EE"/>
-      <path d="M86 56 C93 62, 90 70, 80 71" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="79" cy="71.5" r="2.6" fill="#22D3EE"/>
-      <rect x="38" y="38" width="44" height="30" rx="12" fill="#0B1020" stroke="#22D3EE" stroke-opacity=".35"/>
+      <rect x="30" y="43" width="7" height="15" rx="3.5" fill="#FFB84D"/>
+      <rect x="83" y="43" width="7" height="15" rx="3.5" fill="#FFB84D"/>
+      <path d="M86 56 C93 62, 90 70, 80 71" fill="none" stroke="#FFB84D" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="79" cy="71.5" r="2.6" fill="#FFB84D"/>
+      <rect x="38" y="38" width="44" height="30" rx="12" fill="#06070B" stroke="#FFB84D" stroke-opacity=".35"/>
       <g class="g-eyes">
-        <g class="g-eye"><ellipse cx="50" cy="52" rx="5" ry="6" fill="#22D3EE"/><circle class="g-pupil" cx="51" cy="53" r="2.2" fill="#0B1020"/></g>
-        <g class="g-eye"><ellipse cx="70" cy="52" rx="5" ry="6" fill="#22D3EE"/><circle class="g-pupil" cx="71" cy="53" r="2.2" fill="#0B1020"/></g>
+        <g class="g-eye"><ellipse cx="50" cy="52" rx="5" ry="6" fill="#FFB84D"/><circle class="g-pupil" cx="51" cy="53" r="2.2" fill="#06070B"/></g>
+        <g class="g-eye"><ellipse cx="70" cy="52" rx="5" ry="6" fill="#FFB84D"/><circle class="g-pupil" cx="71" cy="53" r="2.2" fill="#06070B"/></g>
       </g>
-      <path class="g-mouth" d="M54 62 Q60 66.5 66 62" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
+      <path class="g-mouth" d="M54 62 Q60 66.5 66 62" fill="none" stroke="#FFB84D" stroke-width="2" stroke-linecap="round"/>
       <rect class="g-chest" x="54" y="76" width="12" height="4" rx="2" fill="url(#gAcc)" opacity=".85"/>
-      <rect x="48" y="84" width="24" height="3" rx="1.5" fill="#2b3a5c"/>
+      <rect x="48" y="84" width="24" height="3" rx="1.5" fill="#2A2E37"/>
     </g>
   </g>
 </svg>`;
 
-const RESTORE_SVG = `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="30" y="22" width="60" height="74" rx="26" fill="#1c2946" stroke="#2b3a5c" stroke-width="3"/><rect x="38" y="38" width="44" height="30" rx="12" fill="#0B1020"/><ellipse cx="50" cy="52" rx="5" ry="6" fill="#22D3EE"/><ellipse cx="70" cy="52" rx="5" ry="6" fill="#22D3EE"/><path d="M54 62 Q60 66.5 66 62" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/></svg>`;
+const RESTORE_SVG = `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="30" y="22" width="60" height="74" rx="26" fill="#1B1F2A" stroke="#2A2E37" stroke-width="3"/><rect x="38" y="38" width="44" height="30" rx="12" fill="#06070B"/><ellipse cx="50" cy="52" rx="5" ry="6" fill="#FFB84D"/><ellipse cx="70" cy="52" rx="5" ry="6" fill="#FFB84D"/><path d="M54 62 Q60 66.5 66 62" fill="none" stroke="#FFB84D" stroke-width="3" stroke-linecap="round"/></svg>`;
 
 export interface Guide {
   setSection(id: string): void;
