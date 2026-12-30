@@ -64,6 +64,18 @@ body {
 .orb-a { width: 46vw; height: 46vw; left: -14vw; top: -10vw; background: radial-gradient(circle, rgba(255,122,147,.55), transparent 65%); }
 .orb-b { width: 40vw; height: 40vw; right: -12vw; bottom: -10vw; background: radial-gradient(circle, rgba(255,184,77,.4), transparent 65%); }
 
+/* the page takes on each section's colour as you scroll (set in main.ts) */
+@property --pw { syntax: "<color>"; inherits: true; initial-value: #06070B; }
+@property --pwx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.pagewash {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  transition: opacity .8s ease, --pw 1s ease, --pwx 1.4s ease;
+  background:
+    radial-gradient(60% 70% at var(--pwx) 45%, color-mix(in srgb, var(--pw) 34%, transparent), transparent 75%),
+    color-mix(in srgb, var(--pw) 12%, #06070B);
+}
+html.has-pagewash .pagewash { opacity: 1; }
+
 /* ---------- layout ---------- */
 .wrap { width: min(var(--wrap), calc(100% - 32px)); margin-inline: auto; }
 main { position: relative; z-index: 2; }

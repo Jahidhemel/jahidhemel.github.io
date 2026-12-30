@@ -59,6 +59,20 @@ ScrollTrigger.create({ start: 40, onUpdate: (st) => nav?.classList.toggle('is-sc
 /* ---------------- guide + section tracking ---------------- */
 const intro = shouldRunIntro(reduced);
 const guide = mountGuide($('#guideRoot')!, { reduced, intro });
+// Each section's colour for the page wash, and which side its glow sits on.
+// The hero has its own hover wash, so the page wash stays off there.
+const SECTION_WASH: Record<string, [string, string]> = {
+  about: ['#FF7A93', '25%'],
+  skills: ['#5AA9FF', '75%'],
+  ai: ['#9B7BFF', '30%'],
+  experience: ['#FFB84D', '70%'],
+  stories: ['#45E0A0', '30%'],
+  education: ['#5AA9FF', '70%'],
+  recommendations: ['#FF9A5A', '30%'],
+  work: ['#9B7BFF', '50%'],
+  life: ['#45E0A0', '70%'],
+  contact: ['#FFB84D', '50%'],
+};
 $$('[data-section]').forEach((sec) => {
   const id = sec.dataset.section!;
   ScrollTrigger.create({
@@ -70,6 +84,13 @@ $$('[data-section]').forEach((sec) => {
   });
 });
 function activate(id: string) {
+  const wash = SECTION_WASH[id];
+  const root = document.documentElement;
+  root.classList.toggle('has-pagewash', !!wash);
+  if (wash) {
+    root.style.setProperty('--pw', wash[0]);
+    root.style.setProperty('--pwx', wash[1]);
+  }
   guide.setSection(id);
   $$('[data-nav]').forEach((a) => a.classList.toggle('is-active', a.dataset.nav === id));
 }
