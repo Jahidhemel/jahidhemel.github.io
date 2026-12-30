@@ -11,6 +11,7 @@ import { mountSparkle } from './sparkle';
 import './story2.css';
 import { mountTicketField } from './ticketfield';
 import { mountToys } from './toys';
+import { mountStack } from './stack';
 import { mountLightbox } from './lightbox';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -186,6 +187,9 @@ if (!reduced) {
 } else {
   gsap.set(['[data-reveal]', '[data-stagger] > *'], { opacity: 1, y: 0 });
 }
+
+/* ---------------- work: the card stack ---------------- */
+mountStack({ reduced });
 
 /* ---------------- counters ---------------- */
 $$('.count').forEach((el) => {

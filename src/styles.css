@@ -978,3 +978,68 @@ html.intro [data-deliver] { opacity: 0; }
 .projects--cols > .card--hero { grid-column: 1 / -1; }
 .projects__col { display: grid; gap: 18px; align-content: start; }
 @media (max-width: 960px) { .projects--cols { grid-template-columns: 1fr; } }
+
+/* ---------- work: the card stack (src/stack.ts) ---------- */
+.stack { position: relative; margin-top: 36px; }
+.stack__pin { position: relative; }
+.stack__count { display: none; }
+.wcard {
+  --ink: #0B0D12; --ink-soft: rgba(11,13,18,.72);
+  position: relative; display: grid; grid-template-columns: 1fr 1.18fr; gap: 14px;
+  padding: 14px; border-radius: 26px; color: var(--ink); overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+.wcard::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #06070B; opacity: var(--dim, 0); pointer-events: none; }
+.wcard--amber { background: #FFB84D; }
+.wcard--pink  { background: #FF7A93; }
+.wcard--green { background: #45E0A0; }
+.wcard--blue  { background: #5AA9FF; }
+.wcard--dark  { background: #161A26; color: var(--text); --ink: var(--text); --ink-soft: var(--muted); box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1px var(--line-2); }
+.wcard__text { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 14px 16px 16px; min-width: 0; }
+.section .wcard p { color: var(--ink-soft); max-width: none; }
+.section .wcard .wcard__top { color: var(--ink); }
+.wcard__top { display: flex; gap: 28px; font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+.wcard__title { font-family: var(--display); font-weight: 700; letter-spacing: -0.035em; line-height: .95; font-size: clamp(34px, 4.1vw, 60px); margin: 0 0 16px; text-wrap: balance; }
+.section .wcard .wcard__lede { font-size: 15px; line-height: 1.55; max-width: 44ch; margin: 0 0 20px; }
+.wcard__links { display: flex; flex-wrap: wrap; gap: 10px; }
+.wbtn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px;
+  font-weight: 600; font-size: 14px; color: var(--ink); border: 1.5px solid currentColor; text-decoration: none;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease;
+}
+.wbtn:hover { transform: translateY(-2px); }
+.wbtn--solid { background: var(--ink); color: #F4F6FB; border-color: var(--ink); }
+.wcard--dark .wbtn--solid { background: var(--btn); color: #0B0D12; border-color: transparent; }
+.wcard__shot { margin: 0; border-radius: 16px; overflow: hidden; background: #0B0D12; min-height: 0; }
+.wcard__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.wcard__shot--grid { background: #0F121B; padding: 12px; }
+.wcard__shot--grid ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 100%; }
+.wcard__shot--grid li { min-height: 0; }
+.wcard__shot--grid a { display: grid; grid-template-rows: 1fr auto auto; height: 100%; border-radius: 12px; overflow: hidden; background: #161A26; color: var(--text); text-decoration: none; transition: transform .25s ease; }
+.wcard__shot--grid a:hover { transform: translateY(-3px); }
+.wcard__shot--grid img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 0 0; }
+.wcard__shot--grid b { font-size: 13.5px; padding: 8px 10px 0; }
+.wcard__shot--grid span { font-size: 12px; color: var(--muted); padding: 2px 10px 9px; }
+
+/* flat list: phones, reduced motion, and before the script runs */
+.stack:not(.is-stacked) .stack__pin { display: grid; gap: 22px; }
+@media (max-width: 900px) {
+  .wcard { grid-template-columns: 1fr; }
+  .wcard__shot { aspect-ratio: 16 / 10; order: -1; }
+  .wcard__shot--grid { aspect-ratio: auto; }
+  .wcard__text { gap: 18px; padding: 10px 8px 8px; }
+  .wcard__top { gap: 14px; font-size: 11.5px; }
+}
+
+/* the pinned stack */
+.stack.is-stacked .stack__pin { height: 100vh; display: grid; place-items: center; }
+.stack.is-stacked .wcard {
+  position: absolute; left: 50%; top: 56%; width: min(1120px, 92vw); height: min(580px, 66vh);
+  margin: 0; transform-origin: 50% 80%; will-change: transform;
+}
+.stack.is-stacked .stack__count {
+  display: flex; gap: 10px; align-items: baseline; position: absolute; top: 96px; left: 50%; transform: translateX(-50%);
+  font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0;
+}
+.stack__count span { color: var(--text); margin-right: 14px; }
+.stack__count b { color: var(--a2); }
