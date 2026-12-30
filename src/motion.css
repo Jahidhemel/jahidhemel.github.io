@@ -72,16 +72,22 @@
 .section--life > .wrap { position: relative; z-index: 1; }
 .life__ambient {
   position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-  -webkit-mask: radial-gradient(80% 46% at 50% 58%, #000 30%, transparent 100%);
-          mask: radial-gradient(80% 46% at 50% 58%, #000 30%, transparent 100%);
+  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%);
+          mask: linear-gradient(180deg, transparent 0%, #000 22%, #000 72%, transparent 100%);
 }
+/* a large, soft but recognisable copy of the front photo, dimmed so the
+   cards stay on top, with a dark wash at the sides */
 .life__ambient i {
-  position: absolute; inset: -12%; background: center / cover no-repeat;
-  filter: blur(70px) saturate(1.5) brightness(.75); transform: scale(1.15);
-  opacity: 0; transition: opacity 1.4s var(--ease), transform 6s linear;
+  position: absolute; inset: -4%; background: center 40% / cover no-repeat;
+  filter: blur(6px) saturate(1.15) brightness(.5);
+  opacity: 0; transform: scale(1.04); transition: opacity 1.4s var(--ease), transform 8s linear;
 }
-.life__ambient i.is-on { opacity: .55; transform: scale(1.25); }
-@media (max-width: 700px) { .life__ambient i { filter: blur(44px) saturate(1.4) brightness(.7); } }
+.life__ambient i.is-on { opacity: .62; transform: scale(1.12); }
+.life__ambient::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(70% 60% at 50% 55%, transparent 30%, rgba(6,7,11,.75) 100%);
+}
+@media (max-width: 700px) { .life__ambient i { filter: blur(4px) saturate(1.1) brightness(.45); } }
 
 /* ---------- skills: a colour per card, line icons, a lit edge ---------- */
 .skill {

@@ -28,8 +28,16 @@ export function mountAppsRail({ reduced }: { reduced: boolean }) {
   measure();
   window.addEventListener('resize', measure);
 
+  // Start with the first card lined up with the page text, so the row opens
+  // on MultiVariants rather than half-way through a card.
+  const lead = () => {
+    const wrap = rail.closest('.wrap') as HTMLElement | null;
+    const left = wrap ? wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft) : 0;
+    return left - setW;
+  };
+
   const BASE = 38;           // px per second at rest
-  let x = 0, dir = 1, boost = 0, speed = 1, target = 1, visible = false;
+  let x = lead(), dir = 1, boost = 0, speed = 1, target = 1, visible = false;
 
   ScrollTrigger.create({
     trigger: rail, start: 'top bottom', end: 'bottom top',
