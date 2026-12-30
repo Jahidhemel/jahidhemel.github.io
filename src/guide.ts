@@ -40,7 +40,7 @@ const ACTS: Record<string, Act> = {
   hero:            { kind: 'spot' },
   about:           { kind: 'behind', anchors: ['.about__frame', '#journey'], fx: 0.5 },
   skills:          { kind: 'behind', anchors: ['#skills .card:nth-child(1)', '#skills .card:nth-child(3)', '#skills .card:nth-child(4)', '#skills .card:nth-child(6)'], fx: 0.5 },
-  ai:              { kind: 'behind', anchors: ['#dash', '.step:nth-child(1)', '.step:nth-child(3)'], fx: 0.72 },
+  ai:              { kind: 'behind', anchors: ['#desk', '.step:nth-child(1)', '.step:nth-child(3)'], fx: 0.72 },
   experience:      { kind: 'edge', side: 'right', y: 0.55 },
   education:       { kind: 'behind', anchors: ['#education .card:last-child', '#education .card:first-child'], fx: 0.62 },
   recommendations: { kind: 'behind', anchors: ['.quote:nth-child(2)', '.quote:nth-child(1)', '.quote:nth-child(3)'], fx: 0.5 },

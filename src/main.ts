@@ -16,6 +16,7 @@ import { mountLightbox } from './lightbox';
 import { mountPile } from './pile';
 import { mountFan } from './fan';
 import { mountAppsRail } from './appsrail';
+import { mountSpecs, mountDesk, mountStoryStack } from './cards2';
 import './motion.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -218,6 +219,9 @@ mountStack({ reduced });
 mountPile({ reduced });
 mountFan({ reduced });
 mountAppsRail({ reduced });
+mountSpecs({ reduced });
+mountDesk({ reduced });
+mountStoryStack({ reduced });
 
 /* story results count up the first time they are seen */
 $$<HTMLElement>('[data-countup]').forEach((el) => {

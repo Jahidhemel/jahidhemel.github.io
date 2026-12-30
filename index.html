@@ -179,39 +179,39 @@
       <div class="wrap">
         <p class="eyebrow reveal" data-reveal>Skills</p>
         <h2 class="h2 reveal" data-reveal>Support skills, with enough <em>engineering</em> to fix things myself.</h2>
-        <div class="grid grid--3 cards" data-stagger>
-          <article class="card skill" style="--c:#FF7A93">
-            <span class="skill__n" aria-hidden="true">01</span>
+        <div class="specs" id="specs">
+          <article class="spec skill" style="--c:#FF7A93">
+            <span class="skill__n" aria-hidden="true">01 / <em data-alt="RETENTION">SUPPORT</em></span>
             <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></div>
             <h3>Customer success &amp; support</h3>
             <p>Onboarding, getting merchants to use what they pay for, and keeping them. Live chat, email, video, tickets.</p>
           </article>
-          <article class="card skill" style="--c:#FFB84D">
-            <span class="skill__n" aria-hidden="true">02</span>
+          <article class="spec skill" style="--c:#FFB84D">
+            <span class="skill__n" aria-hidden="true">02 / <em data-alt="SHIFTS · QA">LEADERSHIP</em></span>
             <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.7 2.1 3 4.4"/></svg></div>
             <h3>Team leadership</h3>
             <p>I run the Support and QA teams: shifts, holiday cover, training new people, and checking the quality of what goes out.</p>
           </article>
-          <article class="card skill" style="--c:#45E0A0">
-            <span class="skill__n" aria-hidden="true">03</span>
+          <article class="spec skill" style="--c:#45E0A0">
+            <span class="skill__n" aria-hidden="true">03 / <em data-alt="LIQUID">SHOPIFY</em></span>
             <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg></div>
             <h3>Shopify ecosystem</h3>
             <p>Admin, POS, Checkout, Customer Accounts, Flow, theme app blocks and Liquid. I know where things break.</p>
           </article>
-          <article class="card skill" style="--c:#5AA9FF">
-            <span class="skill__n" aria-hidden="true">04</span>
+          <article class="spec skill" style="--c:#5AA9FF">
+            <span class="skill__n" aria-hidden="true">04 / <em data-alt="JS · CSS">CODE</em></span>
             <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg></div>
             <h3>Technical fluency</h3>
             <p>HTML, CSS, JavaScript, Liquid, some SQL. Tailwind, Bootstrap and Sass for the front end.</p>
           </article>
-          <article class="card skill" style="--c:#9B7BFF">
-            <span class="skill__n" aria-hidden="true">05</span>
+          <article class="spec skill" style="--c:#9B7BFF">
+            <span class="skill__n" aria-hidden="true">05 / <em data-alt="CLAUDE">AI</em></span>
             <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5z"/><path d="M18.5 15.5c.3 1.7 1 2.4 2.5 2.7-1.5.3-2.2 1-2.5 2.7-.3-1.7-1-2.4-2.5-2.7 1.5-.3 2.2-1 2.5-2.7z"/></svg></div>
             <h3>AI-powered workflow</h3>
             <p>Claude Code for building, trained chat threads for replies, MCP for connecting tools, Playwright for QA.</p>
           </article>
-          <article class="card skill" style="--c:#FF9A5A">
-            <span class="skill__n" aria-hidden="true">06</span>
+          <article class="spec skill" style="--c:#FF9A5A">
+            <span class="skill__n" aria-hidden="true">06 / <em data-alt="RUNBOOKS">DOCS</em></span>
             <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3-1 5.8-.6 8.5 1.3v12.7c-2.7-1.9-5.5-2.3-8.5-1.3z"/><path d="M20.5 5.5c-3-1-5.8-.6-8.5 1.3v12.7c2.7-1.9 5.5-2.3 8.5-1.3z"/></svg></div>
             <h3>Docs &amp; enablement</h3>
             <p>Help centre articles, runbooks and short how-to videos, so the same question doesn't come back twice.</p>
@@ -301,37 +301,51 @@
             </article>
           </div>
 
-          <!-- CS motion graphic: live support dashboard -->
-          <aside class="dash reveal" data-reveal id="dash" aria-label="Illustrative support dashboard">
-            <div class="dash__head">
-              <span class="dash__live"><i></i> Illustrative</span>
-              <b>A typical week</b>
+          <!-- What the AI does at each step, acted out (illustrative) -->
+          <aside class="desk" id="desk" aria-label="Illustration of each step">
+            <div class="desk__head">
+              <span class="desk__live"><i></i> Illustrative</span>
+              <ol class="desk__dots" aria-hidden="true"><li>01</li><li>02</li><li>03</li><li>04</li></ol>
             </div>
-            <div class="dash__kpi">
-              <span>Conversations a day</span>
-              <b>20<i> to </i>40</b>
+
+            <div class="desk__stage">
+              <div class="scene scene--code" data-scene="1">
+                <p class="scene__prompt"><span>&gt;</span> build a 3-item bundle demo for this store</p>
+                <pre class="scene__code"><code><span class="l"><i>{%</i> for item in bundle.items <i>%}</i></span>
+<span class="l">  &lt;div class="bundle__row"&gt;</span>
+<span class="l">    {{ item.title }} · {{ item.price | money }}</span>
+<span class="l">  &lt;/div&gt;</span>
+<span class="l"><i>{%</i> endfor <i>%}</i></span></code></pre>
+                <p class="scene__ok"><b>✓</b> Preview ready to send the merchant</p>
+              </div>
+
+              <div class="scene scene--chat" data-scene="2">
+                <p class="bubble bubble--in">Hi, the discount isn't showing in my cart.</p>
+                <p class="bubble bubble--ai"><small>AI draft</small>Sorry for the trouble! <s>Please reinstall the app.</s> <ins>Could you send me the product link? I'll check it on a test store.</ins></p>
+                <p class="scene__ok"><b>✓</b> Checked, fixed and sent by me</p>
+              </div>
+
+              <div class="scene scene--repro" data-scene="3">
+                <ul class="checks">
+                  <li>Open the merchant's product page</li>
+                  <li>AI reads the theme and the app block</li>
+                  <li>Same setup on a test store</li>
+                  <li>Issue reproduced, cause found</li>
+                </ul>
+              </div>
+
+              <div class="scene scene--qa" data-scene="4">
+                <ul class="runs">
+                  <li><span>Bundle adds to cart</span><b>pass</b></li>
+                  <li><span>Discount applies at checkout</span><b>pass</b></li>
+                  <li><span>Mobile layout</span><b>pass</b></li>
+                  <li class="runs__manual"><span>Edge cases</span><b>manual</b></li>
+                </ul>
+                <p class="scene__ok"><b>✓</b> Report sent</p>
+              </div>
             </div>
-            <div class="dash__bars" id="dashBars" aria-hidden="true">
-              <div style="--h:.55"><i></i><span>Mon</span></div>
-              <div style="--h:.80"><i></i><span>Tue</span></div>
-              <div style="--h:.68"><i></i><span>Wed</span></div>
-              <div style="--h:.95"><i></i><span>Thu</span></div>
-              <div style="--h:.72"><i></i><span>Fri</span></div>
-              <div style="--h:.50"><i></i><span>Sat</span></div>
-              <div style="--h:.42"><i></i><span>Sun</span></div>
-            </div>
-            <div class="dash__flow" aria-hidden="true">
-              <span class="dash__pill dash__pill--a">First-time user</span>
-              <span class="dash__arrow"><i></i></span>
-              <span class="dash__pill dash__pill--b">Repeat customer</span>
-            </div>
-            <ul class="dash__feed" id="dashFeed" aria-hidden="true">
-              <li><i></i>Needs discovery call booked</li>
-              <li><i></i>Custom function scoped &amp; quoted</li>
-              <li><i></i>Issue reproduced on test store</li>
-              <li><i></i>Help article shipped</li>
-            </ul>
-            <p class="dash__note">The bars are made up. The real numbers are three years and 20 to 40 conversations a day.</p>
+
+            <div class="desk__kpi"><span>Conversations a day</span><b>20<i> to </i>40</b></div>
           </aside>
         </div>
 
@@ -444,7 +458,7 @@
           Each one opens if you want the detail.
         </p>
 
-        <div class="stories" data-stagger>
+        <div class="stories" id="storyStack">
 
           <!-- ---------- 01 ---------- -->
           <article class="card story" id="story-1">
