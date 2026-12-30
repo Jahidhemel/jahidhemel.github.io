@@ -56,6 +56,7 @@
   <main id="top">
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero" data-section="hero">
+      <div class="hero__wash" aria-hidden="true"></div>
       <canvas class="codebg" id="heroCode" aria-hidden="true"></canvas>
       <canvas class="codebg codebg--field" id="heroField" aria-hidden="true"></canvas>
       <div class="wrap hero__grid">
@@ -90,21 +91,34 @@
         </div>
 
         <div class="hero__visual">
-          <div class="codewin" data-deliver="And his desk. Right, over to you." id="codewin">
-            <div class="codewin__bar">
-              <span></span><span></span><span></span>
-              <em>support.ts</em>
-            </div>
-            <pre class="codewin__body" id="codeType" aria-label="Animated code sample"></pre>
+          <div class="toys" id="toys" data-deliver="And his desk. Hover the toys, each one is part of the job.">
+            <button class="toy toy--chat" type="button" style="--x:2%;--y:4%;--w:30%" data-color="#FF7A93" data-label="How I talk to merchants" data-line="20 to 40 merchant conversations a day. AI drafts a first pass, I make every reply mine." data-axis="-0.25 -1.3" data-depth="1.0" data-spin="-14" aria-label="How I talk to merchants">
+              <img src="/img/toys/chat.webp" alt="A pink speech bubble" width="560" height="530" decoding="async" />
+            </button>
+            <button class="toy toy--headset" type="button" style="--x:66%;--y:0%;--w:33%" data-color="#FFB84D" data-label="How I run support" data-line="Two teams, Support and QA: shifts, holiday rosters and training new joiners." data-axis="1 -0.9" data-depth="0.8" data-spin="12" aria-label="How I run support">
+              <img src="/img/toys/headset.webp" alt="An amber headset" width="560" height="545" decoding="async" />
+            </button>
+            <button class="toy toy--ai" type="button" style="--x:30%;--y:22%;--w:42%" data-color="#9B7BFF" data-label="How I work with AI" data-line="AI on, brain on. I use it in most of my work: drafting replies, reading code, test plans and the tools I build. I check what it gives me." data-axis="0.1 -1.25" data-depth="0.55" data-spin="6" aria-label="How I work with AI">
+              <img src="/img/toys/ai.webp" alt="Ping the robot, with AI sparkles" width="560" height="515" decoding="async" />
+            </button>
+            <button class="toy toy--bug" type="button" style="--x:-3%;--y:47%;--w:31%" data-color="#45E0A0" data-label="How I find bugs" data-line="Reproduce it before you fix it. AI helps me dig faster, the store proves it." data-axis="-0.2 -1.05" data-depth="1.1" data-spin="-18" aria-label="How I find bugs">
+              <img src="/img/toys/bug.webp" alt="A magnifying glass over a bug" width="539" height="560" decoding="async" />
+            </button>
+            <button class="toy toy--ticket" type="button" style="--x:63%;--y:40%;--w:37%" data-color="#5AA9FF" data-label="How I close tickets" data-line="Tier-2 troubleshooting until it is actually fixed, then what merchants keep asking for goes to the product team." data-axis="1.25 0.15" data-depth="0.9" data-spin="16" aria-label="How I close tickets">
+              <img src="/img/toys/ticket.webp" alt="A blue support ticket with a green tick" width="560" height="326" decoding="async" />
+            </button>
+            <button class="toy toy--bag" type="button" style="--x:25%;--y:67%;--w:25%" data-color="#B48CFF" data-label="How I help Shopify stores" data-line="Paid custom work on merchant stores when the app alone cannot do it." data-axis="0.95 0.3" data-depth="1.0" data-spin="-10" aria-label="How I help Shopify stores">
+              <img src="/img/toys/bag.webp" alt="A shopping bag with a price tag" width="499" height="560" decoding="async" />
+            </button>
+            <button class="toy toy--clipboard" type="button" style="--x:55%;--y:65%;--w:21%" data-color="#FF9A5A" data-label="How I test releases" data-line="A Playwright and MCP setup with AI agents runs most of our release tests. I read every result." data-axis="0.9 0.6" data-depth="0.85" data-spin="10" aria-label="How I test releases">
+              <img src="/img/toys/clipboard.webp" alt="A clipboard with a ticked checklist" width="412" height="560" decoding="async" />
+            </button>
+            <button class="toy toy--star" type="button" style="--x:79%;--y:76%;--w:18%" data-color="#FFC94D" data-label="How merchants feel about it" data-line="A lot of our reviews and repeat customers come out of those chats." data-axis="1.35 0.45" data-depth="1.2" data-spin="22" aria-label="How merchants feel about it">
+              <img src="/img/toys/star.webp" alt="A gold star" width="525" height="560" decoding="async" />
+            </button>
+            <span class="toys__badge" aria-hidden="true"></span>
           </div>
-          <div class="hero__ticket" id="heroTicket" aria-hidden="true">
-            <div class="ticket">
-              <div class="ticket__head"><b>#4821</b><span class="ticket__status" data-status>Open</span></div>
-              <div class="ticket__line"></div>
-              <div class="ticket__line ticket__line--short"></div>
-              <div class="ticket__bar"><i></i></div>
-            </div>
-          </div>
+          <p class="toys__line" id="toysLine" aria-live="polite"><b>Hover a toy</b> to see how I work. Most of it runs with AI now, and a human check.</p>
         </div>
       </div>
       <a class="scrollhint" href="#about" aria-label="Scroll to About"><span></span></a>

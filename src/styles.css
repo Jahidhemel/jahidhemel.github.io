@@ -168,7 +168,9 @@ main { position: relative; z-index: 2; }
 }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 130px 0 80px; overflow: hidden; }
+.hero { position: relative; z-index: 2; min-height: 100svh; display: flex; align-items: center; padding: 130px 0 80px; overflow-x: clip; }
+/* overflow-x only: the toys scatter out of the bottom edge as you scroll and
+   must not be cut off there; they fade out before they reach About. */
 .codebg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .9;
   -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.18), rgba(0,0,0,.3) 45%, #000 72%); mask-image: linear-gradient(90deg, rgba(0,0,0,.18), rgba(0,0,0,.3) 45%, #000 72%); }
 .hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
@@ -201,38 +203,39 @@ main { position: relative; z-index: 2; }
 .stats dd { font-size: 13px; color: var(--muted); margin-top: 6px; }
 
 .hero__visual { position: relative; }
-.codewin {
-  position: relative; background: rgba(8, 10, 16, .85); border: 1px solid var(--line-2); border-radius: var(--r);
-  box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
-  backdrop-filter: blur(8px);
+/* the desk of toys (src/toys.ts) */
+@property --wash { syntax: "<color>"; inherits: true; initial-value: #FFB84D; }
+.hero { --wash: #FFB84D; transition: --wash .6s ease; }
+.hero__wash {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease;
+  background:
+    radial-gradient(55% 75% at 74% 46%, color-mix(in srgb, var(--wash) 58%, transparent), transparent 72%),
+    radial-gradient(90% 90% at 70% 50%, color-mix(in srgb, var(--wash) 18%, #06070B), #06070B 85%);
 }
-.codewin__bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
-.codewin__bar span { width: 10px; height: 10px; border-radius: 50%; background: #262A36; }
-.codewin__bar span:nth-child(1) { background: #ff5f57; } .codewin__bar span:nth-child(2) { background: #febc2e; } .codewin__bar span:nth-child(3) { background: #28c840; }
-.codewin__bar em { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); font-style: normal; }
-.codewin__body { font-family: var(--mono); font-size: 13.5px; line-height: 1.7; padding: 18px 20px 22px; min-height: 280px; color: #D9DEE9; white-space: pre-wrap; margin: 0; overflow: hidden; }
-/* the sample is marked up with short tag names, not classes; <s> also has to
-   lose the strikethrough the browser gives it by default */
-.codewin__body k { color: #c792ea; }
-.codewin__body f { color: #82aaff; }
-.codewin__body s { color: #c3e88d; text-decoration: none; }
-.codewin__body n { color: #f78c6c; }
-.codewin__body t { color: var(--a2); }
-.codewin__body .c { color: #8891A5; font-style: italic; }
-.codewin__body .ok { color: var(--ok); }
-
-.hero__ticket { position: absolute; left: -22px; bottom: -34px; width: 230px; }
-.ticket {
-  background: var(--panel-2); border: 1px solid var(--line-2); border-radius: var(--r-s); padding: 14px;
-  box-shadow: 0 20px 50px rgba(0,0,0,.45);
+.hero__wash { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+.hero.is-washed .hero__wash { opacity: 1; }
+.toys { position: relative; width: 100%; max-width: 600px; margin-left: auto; aspect-ratio: 1 / 1.02; touch-action: manipulation; }
+.toy {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); padding: 0; border: 0; background: none;
+  pointer-events: none; will-change: transform; transform-origin: 50% 55%; border-radius: 24px;
 }
-.ticket__head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; margin-bottom: 10px; }
-.ticket__status { color: var(--warn); }
-.ticket__status.is-resolved { color: var(--ok); }
-.ticket__line { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); margin-bottom: 6px; }
-.ticket__line--short { width: 60%; }
-.ticket__bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.06); margin-top: 12px; overflow: hidden; }
-.ticket__bar i { display: block; height: 100%; width: 0; background: var(--grad); border-radius: 3px; }
+.toy img { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 28px rgba(0,0,0,.5)); transition: filter .4s ease; }
+.toys.has-active .toy:not(.is-active) img { filter: drop-shadow(0 22px 28px rgba(0,0,0,.5)) saturate(.75) brightness(.8); }
+.toy:focus-visible { outline: 2px dashed var(--a2); outline-offset: 6px; }
+.toys__badge {
+  position: absolute; left: 0; top: 0; z-index: 5; width: 108px; height: 108px; padding: 16px; border-radius: 50%;
+  display: grid; place-items: center; text-align: center; pointer-events: none;
+  background: #F4F6FB; color: #0B0D12; box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  font-family: var(--display); font-weight: 700; font-size: 11.5px; line-height: 1.12; letter-spacing: .01em; text-transform: uppercase;
+  transform: translate(var(--bx, 50%), var(--by, 50%)) translate(16px, calc(-100% - 16px)) scale(0); transform-origin: 0 100%;
+  transition: transform .35s cubic-bezier(.2,.9,.3,1.25), left 0s;
+}
+.toys__badge.is-on { transform: translate(var(--bx, 50%), var(--by, 50%)) translate(16px, calc(-100% - 16px)) scale(1); }
+.toys__line {
+  position: relative; max-width: 380px; margin: 8px 0 0; min-height: 4.6em;
+  font-size: 14.5px; line-height: 1.55; color: var(--muted);
+}
+.toys__line b { color: var(--text); font-weight: 600; }
 
 .scrollhint {
   position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: 26px; height: 42px;
@@ -243,17 +246,15 @@ main { position: relative; z-index: 2; }
 
 @media (max-width: 960px) {
   .hero__grid { grid-template-columns: 1fr; gap: 40px; }
-  .hero__visual { max-width: 560px; }
-  .hero__ticket { left: 0; }
+  .hero__visual { max-width: 520px; width: 100%; margin: 0 auto; }
+  .toys { margin: 0 auto; }
+  .toys__line { margin: 4px auto 0; text-align: center; }
 }
 @media (max-width: 640px) {
-  /* small enough that the longest line does not wrap: a wrapped line would make
-     the window taller than it needs to be once its height is reserved */
-  .codewin__body { font-size: 11px; line-height: 1.62; padding: 14px 14px 16px; min-height: 0; }
-  .codewin__bar { padding: 10px 12px; }
+  .toys { width: 86%; }
+  .toys__badge { width: 96px; height: 96px; font-size: 10.5px; padding: 12px; }
   .hero { padding-top: 110px; }
   .stats { gap: 24px; }
-  .hero__ticket { display: none; }
   .scrollhint { display: none; }
 }
 

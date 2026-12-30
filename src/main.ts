@@ -10,6 +10,7 @@ import { canTilt, mountTilt } from './tilt';
 import { mountSparkle } from './sparkle';
 import './story2.css';
 import { mountTicketField } from './ticketfield';
+import { mountToys } from './toys';
 import { mountLightbox } from './lightbox';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -126,70 +127,13 @@ if (tw) {
   }
 }
 
-/* ---------------- hero: code window typing ---------------- */
-const CODE: Array<[string, string]> = [
-  ['c', '// support.ts: a merchant conversation, roughly'],
-  ['', ''],
-  ['', '<k>const</k> ticket = <k>await</k> <f>get</f>(id)'],
-  ['', '<k>const</k> needs = <k>await</k> <f>discovery</f>(ticket.merchant)'],
-  ['', ''],
-  ['', '<k>if</k> (!<f>reproduce</f>(ticket)) {'],
-  ['', '  <k>throw</k> <k>new</k> <f>Error</f>(<s>"reproduce it first"</s>)'],
-  ['', '}'],
-  ['', ''],
-  ['', '<k>const</k> fix = <f>scope</f>(needs, { <t>custom</t>: <n>true</n> })'],
-  ['', '<k>const</k> draft = <k>await</k> ai.<f>draft</f>(fix)'],
-  ['', '<f>review</f>(draft) <k>&&</k> <f>send</f>(draft)'],
-  ['', ''],
-  ['', '<f>qa</f>.<f>verify</f>(<s>"storefront actually changed"</s>)'],
-  ['ok', '// ✓ resolved · merchant leaves better off'],
-];
-const codeEl = $('#codeType');
-function renderCode(upTo: number, partial = 1e9) {
-  const out: string[] = [];
-  for (let i = 0; i < Math.min(upTo + 1, CODE.length); i++) {
-    const [cls, html] = CODE[i];
-    let line = html;
-    if (i === upTo) {
-      // type by visible characters, keep tags intact
-      const plain = html.replace(/<[^>]+>/g, '');
-      const n = Math.min(partial, plain.length);
-      let count = 0, res = '';
-      for (let k = 0; k < html.length; k++) {
-        if (html[k] === '<') { const j = html.indexOf('>', k); res += html.slice(k, j + 1); k = j; continue; }
-        if (count >= n) break;
-        res += html[k]; count++;
-      }
-      line = res;
-    }
-    out.push(cls ? `<span class="${cls}">${line}</span>` : line);
-  }
-  return out.join('\n');
-}
-if (codeEl) {
-  if (reduced) codeEl.innerHTML = renderCode(CODE.length - 1);
-  else {
-    let li = 0, ch = 0;
-    const type = () => {
-      const plainLen = CODE[li][1].replace(/<[^>]+>/g, '').length;
-      codeEl.innerHTML = renderCode(li, ch);
-      if (ch < plainLen) { ch++; setTimeout(type, 18 + Math.random() * 30); }
-      else if (li < CODE.length - 1) { li++; ch = 0; setTimeout(type, plainLen === 0 ? 60 : 160); }
-      else {
-        heroTicketResolve();
-        setTimeout(() => { li = 0; ch = 0; heroTicketReset(); type(); }, 9000);
-      }
-    };
-    onHeroReady(() => setTimeout(type, 600));
-  }
-}
+/* ---------------- hero: the desk of toys ---------------- */
+mountToys({ reduced });
 
 /* ---------------- reserve the space the typing needs ---------------- */
-// The tagline and the code window type themselves out, so their height changes
-// as they go: the tagline wraps onto a second line, the code window grows with
-// every line added. Both sit above everything else, so each change pushes the
-// rest of the page up or down while somebody is reading it. Measure the tallest
-// state each can reach and hold that much room from the start.
+// The tagline types itself out, so its height changes as it goes: it wraps onto
+// a second line and pushes the rest of the page down while somebody is reading
+// it. Measure the tallest state it can reach and hold that much room from the start.
 function lockTypingHeights() {
   if (tw) {
     const holder = tw.closest<HTMLElement>('.hero__tag');
@@ -205,14 +149,6 @@ function lockTypingHeights() {
       holder.style.minHeight = `${tallest}px`;
     }
   }
-  if (codeEl) {
-    const keep = codeEl.innerHTML;
-    codeEl.style.height = '';
-    codeEl.innerHTML = renderCode(CODE.length - 1);
-    const tallest = codeEl.offsetHeight;
-    codeEl.innerHTML = keep;
-    codeEl.style.height = `${tallest}px`;
-  }
 }
 lockTypingHeights();
 // Fonts land after first paint and change how the text wraps, so measure again.
@@ -222,27 +158,6 @@ window.addEventListener('resize', () => {
   clearTimeout(relock);
   relock = window.setTimeout(lockTypingHeights, 200);
 }, { passive: true });
-
-/* ---------------- hero: floating ticket ---------------- */
-const ticket = $('#heroTicket');
-const ticketStatus = $('[data-status]');
-const ticketBar = $('.ticket__bar i');
-if (ticket && !reduced) {
-  const ticketInner = $('.ticket');
-  gsap.to(ticketInner, { y: -10, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  gsap.set(ticket, { opacity: 0 });
-  onHeroReady(() => gsap.fromTo(ticket, { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 0.4, ease: 'power3.out' }));
-}
-function heroTicketResolve() {
-  if (!ticketStatus || !ticketBar) return;
-  gsap.to(ticketBar, { width: '100%', duration: 1.2, ease: 'power2.inOut', onComplete: () => { ticketStatus.textContent = 'Resolved'; ticketStatus.classList.add('is-resolved'); } });
-}
-function heroTicketReset() {
-  if (!ticketStatus || !ticketBar) return;
-  gsap.set(ticketBar, { width: 0 });
-  ticketStatus.textContent = 'Open'; ticketStatus.classList.remove('is-resolved');
-}
-if (reduced) { gsap.set(ticketBar, { width: '100%' }); ticketStatus!.textContent = 'Resolved'; ticketStatus?.classList.add('is-resolved'); }
 
 /* ---------------- reveals ---------------- */
 if (!reduced) {
@@ -407,23 +322,6 @@ if (!reduced && window.matchMedia('(hover: none)').matches) {
 /* ---------------- 3D tilt ---------------- */
 // Pointer-only, so a phone gets the flat version and loses nothing.
 if (canTilt()) {
-  const hero = $('.hero');
-  const codewin = $('#codewin');
-  const ticket = $('#heroTicket');
-  if (hero && codewin) {
-    // The hero tracks across the whole section, so the window leans towards
-    // you from wherever you are, and the ticket rides nearer the glass.
-    mountTilt(codewin, {
-      zone: hero,
-      max: 6,
-      perspective: 1200,
-      lift: 0,
-      scale: 1,
-      sheen: true,
-      layers: ticket ? [{ el: ticket, depth: 62 }] : [],
-    });
-  }
-
   $$('.project').forEach((card) => {
     const wide = card.getBoundingClientRect().width > 680;
     mountTilt(card, { max: wide ? 3 : 7, perspective: wide ? 1600 : 900, lift: wide ? 4 : 6, sheen: true });
