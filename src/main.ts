@@ -202,11 +202,18 @@ if (!reduced) {
       scrollTrigger: { trigger: grp, start: 'top 85%', once: true },
     });
   });
+  // app cards: give each its place in line, then let the CSS stagger them in
+  const apps = $('.apps');
+  if (apps) {
+    $$('.app', apps).forEach((a, i) => a.style.setProperty('--i', String(i)));
+    ScrollTrigger.create({ trigger: apps, start: 'top 88%', once: true, onEnter: () => apps.classList.add('is-in') });
+  }
   // gentle parallax on the about photo + contact card
   const media = $('.about__media');
   if (media) gsap.to(media, { yPercent: -5, ease: 'none', scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: true } });
 } else {
   gsap.set(['[data-reveal]', '[data-stagger] > *'], { opacity: 1, y: 0 });
+  $('.apps')?.classList.add('is-in');
 }
 
 /* ---------------- work: the card stack ---------------- */
