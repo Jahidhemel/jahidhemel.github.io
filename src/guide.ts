@@ -45,7 +45,7 @@ const ACTS: Record<string, Act> = {
   education:       { kind: 'behind', anchors: ['#education .card:last-child', '#education .card:first-child'], fx: 0.62 },
   recommendations: { kind: 'behind', anchors: ['.quote:nth-child(2)', '.quote:nth-child(1)', '.quote:nth-child(3)'], fx: 0.5 },
   work:            { kind: 'behind', anchors: ['.card--featured', '.projects .card:nth-child(3)', '.projects .card:nth-child(5)', '.projects .card:nth-child(7)'], fx: 0.8 },
-  life:            { kind: 'behind', anchors: ['.gallery li:nth-child(3) figure', '.gallery li:nth-child(1) figure', '.gallery li:nth-child(5) figure', '.gallery li:nth-child(8) figure', '.gallery li:nth-child(10) figure'], fx: 0.5 },
+  life:            { kind: 'behind', anchors: ['#fanStage'], fx: 0.5 },
   contact:         { kind: 'walk', y: 0.3, from: 'right' },
 };
 

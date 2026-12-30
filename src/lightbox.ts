@@ -13,7 +13,7 @@ interface Shot {
 }
 
 export function mountLightbox(reduced: boolean) {
-  const figures = Array.from(document.querySelectorAll<HTMLElement>('.gallery figure'));
+  const figures = Array.from(document.querySelectorAll<HTMLElement>('.gallery figure, .fan__card'));
   if (!figures.length) return;
 
   const shots: Shot[] = figures.map((fig) => {
@@ -21,13 +21,17 @@ export function mountLightbox(reduced: boolean) {
     return {
       src: img.currentSrc || img.src,
       alt: img.alt,
-      caption: fig.querySelector('figcaption')?.textContent?.trim() ?? '',
+      caption: fig.querySelector('figcaption')?.textContent?.trim() ?? fig.dataset.cap ?? '',
       trigger: fig,
     };
   });
 
   // Each photo becomes a real control, so it can be reached by keyboard.
+  // The photo fan owns its own clicks (a side card comes forward first) and
+  // asks for the lightbox only when the front card is chosen.
+  document.addEventListener('lb:open', (e) => open((e as CustomEvent<number>).detail));
   figures.forEach((fig, i) => {
+    if (fig.classList.contains('fan__card')) return;
     fig.setAttribute('role', 'button');
     fig.setAttribute('tabindex', '0');
     fig.setAttribute('aria-label', `${shots[i].caption || shots[i].alt}. Open the photo`);

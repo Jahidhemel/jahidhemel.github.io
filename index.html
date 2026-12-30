@@ -180,36 +180,80 @@
         <p class="eyebrow reveal" data-reveal>Skills</p>
         <h2 class="h2 reveal" data-reveal>Support skills, with enough <em>engineering</em> to fix things myself.</h2>
         <div class="grid grid--3 cards" data-stagger>
-          <article class="card">
-            <div class="card__icon">💬</div>
+          <article class="card skill" style="--c:#FF7A93">
+            <span class="skill__n" aria-hidden="true">01</span>
+            <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></div>
             <h3>Customer success &amp; support</h3>
             <p>Onboarding, getting merchants to use what they pay for, and keeping them. Live chat, email, video, tickets.</p>
           </article>
-          <article class="card">
-            <div class="card__icon">🧭</div>
+          <article class="card skill" style="--c:#FFB84D">
+            <span class="skill__n" aria-hidden="true">02</span>
+            <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.7 2.1 3 4.4"/></svg></div>
             <h3>Team leadership</h3>
             <p>I run the Support and QA teams: shifts, holiday cover, training new people, and checking the quality of what goes out.</p>
           </article>
-          <article class="card">
-            <div class="card__icon">🛍️</div>
+          <article class="card skill" style="--c:#45E0A0">
+            <span class="skill__n" aria-hidden="true">03</span>
+            <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg></div>
             <h3>Shopify ecosystem</h3>
             <p>Admin, POS, Checkout, Customer Accounts, Flow, theme app blocks and Liquid. I know where things break.</p>
           </article>
-          <article class="card">
-            <div class="card__icon">⌨️</div>
+          <article class="card skill" style="--c:#5AA9FF">
+            <span class="skill__n" aria-hidden="true">04</span>
+            <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg></div>
             <h3>Technical fluency</h3>
             <p>HTML, CSS, JavaScript, Liquid, some SQL. Tailwind, Bootstrap and Sass for the front end.</p>
           </article>
-          <article class="card">
-            <div class="card__icon">🤖</div>
+          <article class="card skill" style="--c:#9B7BFF">
+            <span class="skill__n" aria-hidden="true">05</span>
+            <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5z"/><path d="M18.5 15.5c.3 1.7 1 2.4 2.5 2.7-1.5.3-2.2 1-2.5 2.7-.3-1.7-1-2.4-2.5-2.7 1.5-.3 2.2-1 2.5-2.7z"/></svg></div>
             <h3>AI-powered workflow</h3>
             <p>Claude Code for building, trained chat threads for replies, MCP for connecting tools, Playwright for QA.</p>
           </article>
-          <article class="card">
-            <div class="card__icon">📚</div>
+          <article class="card skill" style="--c:#FF9A5A">
+            <span class="skill__n" aria-hidden="true">06</span>
+            <div class="card__icon skill__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5c3-1 5.8-.6 8.5 1.3v12.7c-2.7-1.9-5.5-2.3-8.5-1.3z"/><path d="M20.5 5.5c-3-1-5.8-.6-8.5 1.3v12.7c2.7-1.9 5.5-2.3 8.5-1.3z"/></svg></div>
             <h3>Docs &amp; enablement</h3>
             <p>Help centre articles, runbooks and short how-to videos, so the same question doesn't come back twice.</p>
           </article>
+        </div>
+        <div class="pile reveal" data-reveal>
+          <div class="pile__head">
+            <p class="pile__title">Everything above, as a pile of tools.</p>
+            <p class="pile__hint" id="pileHint">Grab one and throw it.</p>
+          </div>
+          <div class="pile__box" id="pile" aria-label="Skills and tools">
+            <span class="chip chip--a">Live chat</span>
+            <span class="chip chip--a">Email</span>
+            <span class="chip chip--a">Video calls</span>
+            <span class="chip chip--a">Tickets</span>
+            <span class="chip chip--a">Onboarding</span>
+            <span class="chip chip--g">Shopify Admin</span>
+            <span class="chip chip--g">POS</span>
+            <span class="chip chip--g">Checkout</span>
+            <span class="chip chip--g">Customer Accounts</span>
+            <span class="chip chip--g">Flow</span>
+            <span class="chip chip--g">Theme app blocks</span>
+            <span class="chip chip--g">Liquid</span>
+            <span class="chip chip--b">HTML</span>
+            <span class="chip chip--b">CSS</span>
+            <span class="chip chip--b">JavaScript</span>
+            <span class="chip chip--b">SQL</span>
+            <span class="chip chip--b">Tailwind</span>
+            <span class="chip chip--b">Sass</span>
+            <span class="chip chip--p">Claude Code</span>
+            <span class="chip chip--p">ChatGPT</span>
+            <span class="chip chip--p">MCP</span>
+            <span class="chip chip--p">Playwright</span>
+            <span class="chip chip--p">ClickUp</span>
+            <span class="chip chip--p">Figma</span>
+            <span class="chip chip--o">Help centre</span>
+            <span class="chip chip--o">Runbooks</span>
+            <span class="chip chip--o">How-to videos</span>
+            <span class="chip chip--y">QA</span>
+            <span class="chip chip--y">Training</span>
+            <span class="chip chip--y">Shifts</span>
+          </div>
         </div>
         <ul class="facts reveal" data-reveal>
           <li><b>Languages</b> English (fluent) · Bangla (native) · Hindi (conversational)</li>
@@ -235,21 +279,25 @@
               <span class="step__n">01</span>
               <h3>Vibe coding with Claude Code</h3>
               <p>I build custom store designs, demo stores and quick demos of new features, so a merchant can see the thing working before anyone commits to building it properly.</p>
+              <p class="step__tools">Claude Code · Liquid · JavaScript</p>
             </article>
             <article class="step">
               <span class="step__n">02</span>
               <h3>Trained AI threads for replies</h3>
               <p>I keep Claude and ChatGPT threads loaded with our product docs. I paste in the customer's message, get a draft back, fix whatever is off, and send it. Gmail's built-in AI covers the quick ones.</p>
+              <p class="step__tools">Claude · ChatGPT · Gmail AI</p>
             </article>
             <article class="step">
               <span class="step__n">03</span>
               <h3>AI-assisted issue reproduction</h3>
               <p>I point AI at the merchant's store while I reproduce the issue. It reads the theme and the page faster than I can, which gets me to the real cause sooner.</p>
+              <p class="step__tools">AI · test store · theme code</p>
             </article>
             <article class="step">
               <span class="step__n">04</span>
               <h3>MCP + automated QA</h3>
               <p>ClickUp, Google Drive, Figma and a test store are connected over MCP, and a Playwright and Chromium setup runs most of our test cases. I go through the results, add the manual and edge-case checks, and send the report.</p>
+              <p class="step__tools">MCP · ClickUp · Drive · Figma · Playwright</p>
             </article>
           </div>
 
@@ -418,6 +466,11 @@
               &mdash; about <b>$370 a year</b>.
             </p>
 
+            <aside class="story__stat" aria-hidden="true">
+              <span class="story__big"><b data-countup="370" data-prefix="$">$370</b><i>a year, roughly</i></span>
+              <span class="story__small">back on two yearly plans, four days after uninstalling</span>
+            </aside>
+
             <details class="story__full">
               <summary><span>Read the full story</span></summary>
 
@@ -520,6 +573,11 @@
               and the permanent one handed to the product team.
             </p>
 
+            <aside class="story__stat" aria-hidden="true">
+              <span class="story__big"><b>1 line</b><i>of debug output</i></span>
+              <span class="story__small">was the whole cause. Same-day fix for the merchant</span>
+            </aside>
+
             <details class="story__full">
               <summary><span>Read the full story</span></summary>
 
@@ -590,6 +648,11 @@
               One ticket every two days became <b>three or more a day</b>, for the whole QA team,
               across <b>100+ tickets</b>.
             </p>
+
+            <aside class="story__stat" aria-hidden="true">
+              <span class="story__big"><b>3+</b><i>tickets a day</i></span>
+              <span class="story__small">up from one every two days, across 100+ tickets</span>
+            </aside>
 
             <details class="story__full">
               <summary><span>Read the full story</span></summary>
@@ -816,24 +879,32 @@
     </section>
 
     <!-- ============ BEYOND WORK ============ -->
-    <section class="section" id="life" data-section="life">
+    <section class="section section--life" id="life" data-section="life">
+      <div class="life__ambient" id="fanAmbient" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
         <p class="eyebrow reveal" data-reveal>Beyond work</p>
         <h2 class="h2 reveal" data-reveal>Bikes, roads and the odd <em>cricket match</em>.</h2>
         <p class="lead reveal" data-reveal>I ride, I travel when I can, and I have played cricket at divisional, district and school level.</p>
-        <ul class="gallery" data-stagger>
-          <li class="g-tall"><figure><img src="/img/boat-sunset.jpg" alt="A fishing boat with flags at sunset" loading="lazy" width="733" height="1100" /><figcaption>Sunset from the shore</figcaption></figure></li>
-          <li class="g-wide"><figure><img src="/img/seagull.jpg" alt="A seagull over the sea with hills behind" loading="lazy" width="1100" height="733" /><figcaption>Out on the water</figcaption></figure></li>
-          <li><figure><img src="/img/beyond3.jpg" alt="Motorcycles at night" loading="lazy" width="720" height="900" /><figcaption>On two wheels</figcaption></figure></li>
-          <li class="g-tall"><figure><img src="/img/beyond1.jpg" alt="Working from a hammock" loading="lazy" width="672" height="900" style="object-position: 50% 12%" /><figcaption>Works from anywhere</figcaption></figure></li>
-          <li><figure><img src="/img/snow-night.jpg" style="object-position: 50% 35%" alt="Standing in falling snow at night" loading="lazy" width="825" height="1100" /><figcaption>First snowfall</figcaption></figure></li>
-          <li><figure><img src="/img/beyond2.jpg" alt="On a ski slope" loading="lazy" width="897" height="900" /><figcaption>On the slopes</figcaption></figure></li>
-          <li><figure><img src="/img/beach-walk.jpg" style="object-position: 60% 40%" alt="Walking along a rocky shoreline" loading="lazy" width="899" height="1100" /><figcaption>Low tide</figcaption></figure></li>
-          <li class="g-wide"><figure><img src="/img/beyond5.jpg" alt="In the mountains" loading="lazy" width="900" height="675" /><figcaption>In the mountains</figcaption></figure></li>
-          <li><figure><img src="/img/beyond4.jpg" alt="At a waterfall" loading="lazy" width="675" height="900" /><figcaption>Chasing waterfalls</figcaption></figure></li>
-          <li><figure><img src="/img/moon-palm.jpg" style="object-position: 50% 30%" alt="A palm tree under a full moon by the sea" loading="lazy" width="825" height="1100" /><figcaption>Full moon on the beach</figcaption></figure></li>
-          <li class="g-wide"><figure><img src="/img/beyond6.jpg" alt="A hillside viewpoint" style="object-position: 50% 40%" loading="lazy" width="675" height="900" /><figcaption>A good view</figcaption></figure></li>
-        </ul>
+        <div class="fan reveal" data-reveal id="fan">
+          <div class="fan__stage" id="fanStage">
+            <figure class="fan__card" data-cap="On two wheels"><img src="/img/beyond3.jpg" alt="Motorcycles at night" style="object-position: 52% 62%" loading="lazy" decoding="async" draggable="false" /></figure>
+            <figure class="fan__card" data-cap="Works from anywhere"><img src="/img/beyond1.jpg" alt="Working from a hammock" style="object-position: 45% 28%" loading="lazy" decoding="async" draggable="false" /></figure>
+            <figure class="fan__card" data-cap="On the slopes"><img src="/img/beyond2.jpg" alt="On a ski slope" style="object-position: 70% 38%" loading="lazy" decoding="async" draggable="false" /></figure>
+            <figure class="fan__card" data-cap="Low tide"><img src="/img/beach-walk.jpg" alt="Walking along a rocky shoreline" style="object-position: 68% 45%" loading="lazy" decoding="async" draggable="false" /></figure>
+            <figure class="fan__card" data-cap="Sunset from the shore"><img src="/img/boat-sunset.jpg" alt="A fishing boat with flags at sunset" style="object-position: 50% 55%" loading="lazy" decoding="async" draggable="false" /></figure>
+            <figure class="fan__card" data-cap="First snowfall"><img src="/img/snow-night.jpg" alt="Standing in falling snow at night" style="object-position: 74% 50%" loading="lazy" decoding="async" draggable="false" /></figure>
+            <figure class="fan__card" data-cap="Chasing waterfalls"><img src="/img/beyond4.jpg" alt="At a waterfall" style="object-position: 50% 60%" loading="lazy" decoding="async" draggable="false" /></figure>
+            <figure class="fan__card" data-cap="In the mountains"><img src="/img/beyond5.jpg" alt="In the mountains" style="object-position: 80% 45%" loading="lazy" decoding="async" draggable="false" /></figure>
+            <figure class="fan__card" data-cap="Out on the water"><img src="/img/seagull.jpg" alt="A seagull over the sea with hills behind" style="object-position: 46% 50%" loading="lazy" decoding="async" draggable="false" /></figure>
+            <figure class="fan__card" data-cap="Full moon on the beach"><img src="/img/moon-palm.jpg" alt="A palm tree under a full moon by the sea" style="object-position: 50% 45%" loading="lazy" decoding="async" draggable="false" /></figure>
+            <figure class="fan__card" data-cap="A good view"><img src="/img/beyond6.jpg" alt="A hillside viewpoint" style="object-position: 62% 48%" loading="lazy" decoding="async" draggable="false" /></figure>
+          </div>
+          <div class="fan__bar">
+            <button class="fan__btn" type="button" id="fanPrev" aria-label="Previous photo">←</button>
+            <p class="fan__cap" aria-live="polite"><b id="fanNum">01</b> / 11 &nbsp; <span id="fanCap"></span></p>
+            <button class="fan__btn" type="button" id="fanNext" aria-label="Next photo">→</button>
+          </div>
+        </div>
       </div>
     </section>
 

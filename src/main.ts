@@ -13,6 +13,9 @@ import { mountTicketField } from './ticketfield';
 import { mountToys } from './toys';
 import { mountStack } from './stack';
 import { mountLightbox } from './lightbox';
+import { mountPile } from './pile';
+import { mountFan } from './fan';
+import './motion.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -218,6 +221,21 @@ if (!reduced) {
 
 /* ---------------- work: the card stack ---------------- */
 mountStack({ reduced });
+mountPile({ reduced });
+mountFan({ reduced });
+
+/* story results count up the first time they are seen */
+$$<HTMLElement>('[data-countup]').forEach((el) => {
+  const to = Number(el.dataset.countup), pre = el.dataset.prefix ?? '';
+  if (reduced || !to) return;
+  const o = { v: 0 };
+  el.textContent = pre + '0';
+  gsap.to(o, {
+    v: to, duration: 1.6, ease: 'power3.out',
+    onUpdate: () => { el.textContent = pre + Math.round(o.v); },
+    scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+  });
+});
 
 /* ---------------- counters ---------------- */
 $$('.count').forEach((el) => {
