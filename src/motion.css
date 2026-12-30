@@ -30,14 +30,14 @@
 .fan { margin-top: 36px; }
 .fan__stage {
   --cw: min(300px, 24vw);
-  position: relative; height: calc(var(--cw) * 1.45 + 200px);
+  position: relative; height: calc(var(--cw) * 1.45 + 110px);
   touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }
 .fan__card {
   position: absolute; left: 50%; top: 44px; margin: 0 0 0 calc(var(--cw) / -2);
   width: var(--cw); aspect-ratio: 0.69; border-radius: 26px; overflow: hidden; cursor: pointer;
-  transform-origin: 50% 260%;
-  transform: rotate(calc(var(--k) * 8deg)) scale(calc(1 - var(--a) * .045));
+  transform-origin: 50% 50%;
+  transform: translateX(calc(var(--k) * var(--cw) * .56)) translateY(calc(var(--a) * var(--a) * 5px + var(--a) * 8px)) rotate(calc(var(--k) * 2.5deg)) scale(calc(1 - var(--a) * .07));
   filter: brightness(calc(1 - var(--a) * .1));
   box-shadow: 0 30px 60px -28px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06);
   transition: transform .85s var(--ease), filter .6s var(--ease), opacity .5s var(--ease);
@@ -61,8 +61,8 @@
 }
 .fan__btn:hover { border-color: var(--a2); background: rgba(255,184,77,.08); transform: scale(1.06); }
 @media (max-width: 700px) {
-  .fan__stage { --cw: 54vw; height: calc(var(--cw) * 1.45 + 120px); }
-  .fan__card { transform-origin: 50% 230%; transform: rotate(calc(var(--k) * 9deg)) scale(calc(1 - var(--a) * .06)); }
+  .fan__stage { --cw: 54vw; height: calc(var(--cw) * 1.45 + 50px); }
+  .fan__card { transform: translateX(calc(var(--k) * var(--cw) * .5)) translateY(calc(var(--a) * 10px)) rotate(calc(var(--k) * 2.5deg)) scale(calc(1 - var(--a) * .08)); }
   .fan__cap { min-width: 0; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .fan__card { transition: none; } }
